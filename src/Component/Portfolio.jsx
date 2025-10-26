@@ -2,6 +2,17 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from "motion/react";
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Sphere, MeshDistortMaterial } from '@react-three/drei';
+import about from '../assets/about.jpg'
+import workone from '../assets/workone.jpg'
+import worktwo from '../assets/worktwo.jpg'
+import workthree from '../assets/workthree.jpg'
+
+
+import UIUXDesign from '../assets/UIUXDesign.jpeg'
+import WebDesign from '../assets/WebDesign.jpeg'
+import WebDevelopment from '../assets/WebDevelopment.jpeg'
+
+
 
 // 3D Animated Background Component
 const AnimatedBackground = () => {
@@ -245,8 +256,12 @@ const Portfolio = () => {
           <motion.div className="flex flex-col md:flex-row items-center gap-12" variants={itemVariants}>
             <div className="about-col-1 flex-shrink-0">
               <ThreeDCard className="w-80 h-80">
-                <div className="w-full h-full bg-gradient-to-br from-blue-100 to-purple-100 rounded-2xl flex items-center justify-center">
-                  <span className="text-6xl">👨‍💻</span>
+                <div className="w-full h-full bg-gradient-to-br from-blue-100 to-purple-100 rounded-2xl flex items-center justify-center overflow-hidden">
+                  <img 
+                    src={about} 
+                    alt="Muhammed Thaha - Software Developer"
+                    className="w-full h-full object-cover rounded-2xl"
+                  />
                 </div>
               </ThreeDCard>
             </div>
@@ -380,21 +395,21 @@ const Portfolio = () => {
           <div className="services-list grid md:grid-cols-3 gap-8">
             {[
               {
-                icon: "💻",
+                icon:WebDesign,
                 title: "Web Design",
                 description: "Creating beautiful, responsive websites that provide exceptional user experiences across all devices.",
                 color: "from-blue-50 to-blue-100",
                 textColor: "text-blue-600"
               },
               {
-                icon: "🎨",
+                icon: UIUXDesign,
                 title: "UI/UX Design",
                 description: "Designing intuitive user interfaces and experiences that engage users and drive conversions.",
                 color: "from-green-50 to-green-100",
                 textColor: "text-green-600"
               },
               {
-                icon: "⚡",
+                icon: WebDevelopment,
                 title: "Web Development",
                 description: "Building fast, responsive, and SEO-friendly websites using modern technologies like React, Node.js, and more.",
                 color: "from-purple-50 to-purple-100",
@@ -412,13 +427,13 @@ const Portfolio = () => {
               >
                 <ThreeDCard className={`h-full bg-gradient-to-br ${service.color} border border-gray-200`}>
                   <div className="text-center">
-                    <motion.div 
-                      className="text-5xl mb-4"
-                      animate={{ rotateY: 360 }}
-                      transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-                    >
-                      {service.icon}
-                    </motion.div>
+                    <div className="w-full h-40 mb-4 rounded-xl overflow-hidden">
+                      <img 
+                        src={service.icon} 
+                        alt={service.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
                     <h2 className={`text-2xl font-bold mb-4 ${service.textColor}`}>
                       {service.title}
                     </h2>
@@ -460,16 +475,19 @@ const Portfolio = () => {
           <div className="work-list grid md:grid-cols-3 gap-8 mb-12">
             {[
               {
+                image: workone,
                 title: "E-commerce Platform",
                 description: "A modern e-commerce platform with product browsing, detailed views, and seamless purchasing experience.",
                 gradient: "from-blue-100 to-cyan-100"
               },
               {
+                image: worktwo,
                 title: "College Management System",
                 description: "Complete frontend for a school management system with intuitive navigation and responsive design.",
                 gradient: "from-green-100 to-emerald-100"
               },
               {
+                image: workthree,
                 title: "Restaurant Website", 
                 description: "Beautiful restaurant website showcasing menus, reservations, and culinary experiences.",
                 gradient: "from-purple-100 to-pink-100"
@@ -483,10 +501,12 @@ const Portfolio = () => {
                 initial="rest"
               >
                 <ThreeDCard className="h-80">
-                  <div className={`w-full h-64 bg-gradient-to-br ${work.gradient} rounded-xl flex items-center justify-center`}>
-                    <span className="text-4xl">
-                      {index === 0 ? "🛒" : index === 1 ? "🏫" : "🍽️"}
-                    </span>
+                  <div className={`w-full h-64 rounded-xl overflow-hidden`}>
+                    <img 
+                      src={work.image} 
+                      alt={work.title}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   <motion.div 
                     className="layer absolute inset-0 bg-black/80 flex flex-col justify-center items-center text-white p-6 rounded-xl"
